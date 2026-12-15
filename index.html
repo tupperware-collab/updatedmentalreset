@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10162f">
+<title>The Mental Reset System</title>
+<style>
+:root{--navy:#10162f;--navy2:#192344;--teal:#36c6bd;--purple:#8c6ce8;--yellow:#ffd45b;--ink:#f7f8ff;--muted:#b9c1d9;--panel:#202b50;--line:#354267;--soft:#26345d;--danger:#ff9a9a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#26345e 0,#10162f 43%,#0c1228 100%);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:22px 18px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px}.mark{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,var(--teal),var(--purple));display:grid;place-items:center;color:var(--navy);font-size:25px;font-weight:900;box-shadow:0 8px 25px #0005}.brand small{display:block;color:var(--muted);letter-spacing:.14em;font-size:10px;font-weight:800}.brand strong{font-size:16px;letter-spacing:.03em}.pill{border:1px solid #58658b;border-radius:999px;padding:7px 11px;color:var(--muted);font-size:12px}
+.hero{padding:30px 26px;border:1px solid #43517a;border-radius:26px;background:linear-gradient(120deg,#1c294d,#22254a 55%,#27305a);position:relative;overflow:hidden;margin-bottom:20px}.hero:after{content:"";position:absolute;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,#8c6ce855,transparent 70%);right:-45px;top:-70px;pointer-events:none}.eyebrow{color:var(--teal);font-weight:800;letter-spacing:.14em;font-size:11px;text-transform:uppercase}.hero h1{font-size:clamp(30px,6vw,48px);line-height:1.05;margin:10px 0 12px;max-width:650px}.hero p{color:#d1d8ed;max-width:610px;margin:0}.hero .sub{margin-top:16px;color:var(--yellow);font-size:13px;font-weight:700}
+.notice{border-left:3px solid var(--yellow);background:#252d4c;padding:12px 14px;border-radius:0 12px 12px 0;color:#d7def0;font-size:12px;margin:16px 0 22px}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:22px 2px 12px}.sectionhead h2{font-size:18px;margin:0}.sectionhead span{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.tool{background:linear-gradient(155deg,#222e53,#192344);border:1px solid var(--line);border-radius:19px;padding:17px;text-align:left;color:var(--ink);min-height:156px;transition:.18s;position:relative;overflow:hidden}.tool:hover,.tool:focus-visible{transform:translateY(-2px);border-color:var(--teal);outline:none}.tool .ico{font-size:25px;margin-bottom:12px;display:block}.tool strong{display:block;font-size:15px;margin-bottom:5px}.tool p{margin:0;color:var(--muted);font-size:12px}.tool .arrow{position:absolute;right:15px;top:15px;color:var(--yellow)}
+.panel{display:none;background:#192344;border:1px solid #405078;border-radius:22px;padding:20px;margin-top:18px}.panel.active{display:block}.paneltop{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}.panel h2{font-size:22px;margin:0 0 4px}.panel .hint{color:var(--muted);font-size:13px;margin:0}.close{background:#2b385e;color:var(--ink);border:1px solid #4a5880;border-radius:10px;padding:7px 11px}
+label{display:block;font-size:12px;color:#d9def0;font-weight:700;margin:12px 0 6px}textarea,input,select{width:100%;border:1px solid #46557e;border-radius:12px;background:#101a37;color:var(--ink);padding:12px;outline:none}textarea:focus,input:focus,select:focus{border-color:var(--teal);box-shadow:0 0 0 3px #36c6bd20}textarea{min-height:115px;resize:vertical}input::placeholder,textarea::placeholder{color:#8290b2}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.btn{border:0;border-radius:12px;padding:11px 15px;background:var(--teal);color:#102039;font-weight:800}.btn.secondary{background:#35436d;color:var(--ink);border:1px solid #52618a}.btn.yellow{background:var(--yellow);color:#26213a}.btn.purple{background:var(--purple);color:white}.btn:disabled{opacity:.45;cursor:not-allowed}
+.result{background:#101a37;border:1px solid #3b4a72;border-radius:14px;padding:14px;margin-top:13px;color:#e6eaff}.result strong{color:var(--yellow)}.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.chip{border:1px solid #52618a;color:#dce3fa;padding:6px 10px;border-radius:999px;font-size:12px;background:#26345d}
+.list{display:grid;gap:8px;margin-top:12px}.item{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;background:#111b38;border:1px solid #33436b;border-radius:12px}.item input[type=checkbox]{width:18px;margin-top:3px;accent-color:var(--teal)}.item .txt{flex:1;min-width:0}.item.done .txt{text-decoration:line-through;color:#9ca8c7}.item small{display:block;color:#96a3c3;font-size:11px}.mini{font-size:11px;color:var(--muted)}
+.timer{font-size:54px;font-weight:800;letter-spacing:.04em;text-align:center;margin:14px 0;color:var(--yellow);font-variant-numeric:tabular-nums}.timerbar{height:8px;background:#34436c;border-radius:20px;overflow:hidden;margin:0 auto 14px;max-width:440px}.timerbar div{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--purple));transition:width .3s}
+.steps{counter-reset:step;display:grid;gap:8px;margin-top:12px}.step{background:#111b38;border:1px solid #33436b;border-radius:12px;padding:12px;display:flex;gap:10px;align-items:flex-start}.step:before{counter-increment:step;content:counter(step);width:24px;height:24px;border-radius:50%;background:var(--purple);display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
+footer{text-align:center;color:#8290b2;font-size:11px;margin-top:30px}.empty{color:#93a0c0;font-size:13px;padding:12px 0}.subhead{font-size:14px;color:var(--yellow);margin:12px 0 5px}.soft{color:var(--muted);font-size:12px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:16px 13px 45px}.hero{padding:24px 19px}.tool{min-height:148px;padding:14px}}
+@media(max-width:430px){.grid{grid-template-columns:1fr 1fr;gap:9px}.tool{min-height:150px}.tool strong{font-size:13px}.tool p{font-size:11px}.pill{font-size:10px}.panel{padding:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><div class="mark">✦</div><div><small>BRAINS &amp; BUSINESS PRESENTS</small><strong>THE MENTAL RESET SYSTEM</strong></div></div>
+  <div class="pill">Your space. Your pace.</div>
+</header>
+<section class="hero">
+  <div class="eyebrow">A little breathing room for your brain</div>
+  <h1>You don't have to figure it all out at once.</h1>
+  <p>Unload the mental tabs, find one helpful next step, and make room for what matters right now.</p>
+  <div class="sub">Different brains. Different days. Start where you are.</div>
+</section>
+<div class="notice"><strong>A gentle note:</strong> This is an ADHD-friendly, evidence-informed support tool—not a medical treatment or a clinically validated ADHD assessment. Smart sorting uses simple on-device keyword rules, not AI. There is no score, streak, or “behind” to catch up on.</div>
+<div class="sectionhead"><h2>What would help right now?</h2><span>Choose one. You can switch anytime.</span></div>
+<div class="grid">
+  <button class="tool" data-open="dump"><span class="arrow">↗</span><span class="ico">🧠</span><strong>Brain Unloader</strong><p>Get the thoughts out of your head.</p></button>
+  <button class="tool" data-open="sort"><span class="arrow">↗</span><span class="ico">🧺</span><strong>Chaos Organizer</strong><p>Sort the swirl into smaller piles.</p></button>
+  <button class="tool" data-open="decision"><span class="arrow">↗</span><span class="ico">🧭</span><strong>Decision Decoder</strong><p>Make a choice feel less tangled.</p></button>
+  <button class="tool" data-open="start"><span class="arrow">↗</span><span class="ico">🚀</span><strong>Just Start</strong><p>Turn “too big” into one tiny move.</p></button>
+  <button class="tool" data-open="energy"><span class="arrow">↗</span><span class="ico">🌙</span><strong>Low-Energy Mode</strong><p>Find a kind-sized task for today.</p></button>
+  <button class="tool" data-open="reset"><span class="arrow">↗</span><span class="ico">🌿</span><strong>Mental Reset</strong><p>Pause, settle, and begin again.</p></button>
+  <button class="tool" data-open="rescue"><span class="arrow">↗</span><span class="ico">🛟</span><strong>Overwhelm Rescue</strong><p>Find one manageable next move.</p></button>
+  <button class="tool" data-open="translator"><span class="arrow">↗</span><span class="ico">🪄</span><strong>Task Translator</strong><p>Turn vague tasks into clear steps.</p></button>
+  <button class="tool" data-open="preferences"><span class="arrow">↗</span><span class="ico">⚙️</span><strong>My Brain Settings</strong><p>Choose how you like things explained.</p></button>
+</div>
+
+<section class="panel" id="dump">
+ <div class="paneltop"><div><h2>🧠 Brain Unloader</h2><p class="hint">No sorting while you write. Just get it out.</p></div><button class="close" data-close>Close</button></div>
+ <label for="dumpText">What's taking up space in your head?</label><textarea id="dumpText" placeholder="Everything is welcome here: tasks, worries, ideas, reminders, random thoughts…"></textarea>
+ <div class="row" style="margin-top:10px"><button class="btn" id="saveDump">Save my brain dump</button><button class="btn secondary" id="clearDump">Clear box</button></div>
+ <div id="dumpSaved" class="result" hidden></div>
+ <p class="mini">Your saved notes stay in this browser on this device. They are not sent to a server.</p>
+</section>
+
+<section class="panel" id="sort">
+ <div class="paneltop"><div><h2>🧺 Chaos Organizer</h2><p class="hint">Add one thought. Built-in keyword rules suggest a category; you can always choose another.</p></div><button class="close" data-close>Close</button></div>
+ <label for="sortThought">One thought from your brain dump</label><input id="sortThought" placeholder="e.g. Call the dentist"/>
+ <label for="sortCategory">What kind of thing is it?</label><select id="sortCategory"><option>Do next</option><option>Schedule for later</option><option>Idea to keep</option><option>Waiting on someone</option><option>Can wait / not mine to solve</option></select>
+ <div class="row" style="margin-top:12px"><button class="btn" id="addSort">Add to my list</button></div>
+ <div class="sectionhead"><h2 style="font-size:15px">Your sorted thoughts</h2><span id="sortCount">0 saved</span></div><div id="sortList" class="list"></div>
+</section>
+
+<section class="panel" id="decision">
+ <div class="paneltop"><div><h2>🧭 Decision Decoder</h2><p class="hint">You don't need the perfect choice. Look for a safe, useful next step.</p></div><button class="close" data-close>Close</button></div>
+ <label for="decisionQ">What are you deciding?</label><input id="decisionQ" placeholder="I’m deciding whether to…"/>
+ <label for="optionA">Option A</label><input id="optionA" placeholder="First possibility"/>
+ <label for="optionB">Option B</label><input id="optionB" placeholder="Second possibility"/>
+ <label for="decisionNeed">What matters most in this decision?</label><select id="decisionNeed"><option>Least stress right now</option><option>Time and energy</option><option>Cost</option><option>Long-term benefit</option><option>Keeping things simple</option><option>Something else</option></select>
+ <label for="effortA">Effort for Option A</label><select id="effortA"><option>Low</option><option selected>Medium</option><option>High</option></select>
+ <label for="impactA">Likely impact of Option A</label><select id="impactA"><option>Small</option><option selected>Medium</option><option>Large</option></select>
+ <label for="effortB">Effort for Option B</label><select id="effortB"><option>Low</option><option selected>Medium</option><option>High</option></select>
+ <label for="impactB">Likely impact of Option B</label><select id="impactB"><option>Small</option><option selected>Medium</option><option>Large</option></select>
+ <label for="decisionRisk">Is either option hard to undo or high-stakes?</label><select id="decisionRisk"><option value="no">No / not sure</option><option value="yes">Yes</option></select>
+ <div class="row" style="margin-top:12px"><button class="btn purple" id="decode">Compare my options</button></div>
+ <div id="decisionResult" class="result" hidden></div>
+</section>
+
+<section class="panel" id="start">
+ <div class="paneltop"><div><h2>🚀 Just Start</h2><p class="hint">Make the starting line smaller. Choose a tiny first action.</p></div><button class="close" data-close>Close</button></div>
+ <label for="bigTask">What feels too big to start?</label><input id="bigTask" placeholder="e.g. Clean the kitchen, send the email…"/>
+ <label for="startSize">How much time feels possible?</label><select id="startSize"><option value="2">2 minutes — just begin</option><option value="5" selected>5 minutes — a small push</option><option value="10">10 minutes — a little momentum</option></select>
+ <div class="row" style="margin-top:12px"><button class="btn" id="makeSteps">Break it down</button></div>
+ <div id="startResult" hidden></div>
+ <div class="result"><strong>Permission slip:</strong> You can stop when the timer ends. Starting counts.</div>
+</section>
+
+<section class="panel" id="energy">
+ <div class="paneltop"><div><h2>🌙 Low-Energy Mode</h2><p class="hint">Choose a version of “enough” that fits the energy you have.</p></div><button class="close" data-close>Close</button></div>
+ <label for="energyLevel">How much energy do you have right now?</label><select id="energyLevel"><option value="tiny">Very little — I'm running on empty</option><option value="some">A little — I can do one small thing</option><option value="more">Some — I can manage a short task</option></select>
+ <label for="energyArea">What area needs a little care?</label><select id="energyArea"><option value="home">Home</option><option value="life">Life admin</option><option value="work">Work or study</option><option value="me">Me / wellbeing</option></select>
+ <div class="row" style="margin-top:12px"><button class="btn yellow" id="energyIdeas">Find a kind-sized step</button></div>
+ <div id="energyResult" class="result" hidden></div>
+</section>
+
+<section class="panel" id="reset">
+ <div class="paneltop"><div><h2>🌿 Mental Reset</h2><p class="hint">A short pause to help you choose what you need next.</p></div><button class="close" data-close>Close</button></div>
+ <div class="result"><strong>1. Pause.</strong><br>Let your shoulders drop if that feels comfortable. Unclench your jaw. You don't have to force a deep breath.</div>
+ <div class="result"><strong>2. Notice.</strong><br>Look around and name three things you can see. Feel your feet or the surface supporting you.</div>
+ <div class="result"><strong>3. Ask.</strong><br>What would help most in the next ten minutes: rest, support, food or water, movement, or one tiny task?</div>
+ <label for="resetNeed">What do you need next?</label><select id="resetNeed"><option>Rest for a few minutes</option><option>Ask someone for help</option><option>Eat or drink something</option><option>Move or stretch</option><option>Do one tiny task</option><option>Take a little quiet time</option></select>
+ <label for="resetNote">Optional: what is one kind next step?</label><input id="resetNote" placeholder="Keep it small and realistic…"/>
+ <div class="row" style="margin-top:12px"><button class="btn" id="saveReset">Save my next step</button></div><div id="resetResult" class="result" hidden></div>
+</section>
+
+
+<section class="panel" id="rescue">
+ <div class="paneltop"><div><h2>🛟 Overwhelm Rescue</h2><p class="hint">A few quick choices. No long explanation required.</p></div><button class="close" data-close>Close</button></div>
+ <label for="rescueFeeling">What's making things feel biggest right now?</label>
+ <select id="rescueFeeling"><option value="too-many">Too many things are competing for my attention</option><option value="unclear">I don't know where to begin</option><option value="urgent">Something feels urgent</option><option value="low">I have very little energy</option><option value="emotional">I'm emotionally overloaded</option></select>
+ <label for="rescueTime">What amount of time feels realistic?</label>
+ <select id="rescueTime"><option value="2">2 minutes</option><option value="5" selected>5 minutes</option><option value="10">10 minutes</option><option value="later">Not right now — I need to pause</option></select>
+ <label for="rescueNeed">What would help most?</label>
+ <select id="rescueNeed"><option value="clarity">Clarity</option><option value="relief">A little relief</option><option value="progress">A small bit of progress</option><option value="support">Help asking someone for support</option></select>
+ <div class="row" style="margin-top:12px"><button class="btn yellow" id="buildRescue">Build my next-step plan</button></div>
+ <div id="rescueResult" class="result" hidden></div>
+</section>
+<section class="panel" id="translator">
+ <div class="paneltop"><div><h2>🪄 Task Translator</h2><p class="hint">Turn a fuzzy, intimidating task into clear, visible actions.</p></div><button class="close" data-close>Close</button></div>
+ <label for="translateTask">Write the task exactly as it is in your head</label><input id="translateTask" placeholder="e.g. Get my life organized, deal with paperwork…"/>
+ <label for="translatePlace">Where does this mostly happen?</label><select id="translatePlace"><option value="home">At home</option><option value="computer">On my phone or computer</option><option value="out">Out and about</option><option value="people">With or for another person</option><option value="general">It's a general life task</option></select>
+ <label for="translateBlock">What makes it hard to start?</label><select id="translateBlock"><option value="unclear">I don't know what the task involves</option><option value="big">It feels too big</option><option value="missing">I might be missing something I need</option><option value="boring">It feels boring or repetitive</option><option value="fear">I'm worried about getting it wrong</option></select>
+ <div class="row" style="margin-top:12px"><button class="btn purple" id="translate">Translate this task</button></div><div id="translateResult" hidden></div>
+</section>
+<section class="panel" id="preferences">
+ <div class="paneltop"><div><h2>⚙️ My Brain Settings</h2><p class="hint">Set the style of support that feels easiest to use. Saved on this device.</p></div><button class="close" data-close>Close</button></div>
+ <label for="prefStyle">How do you prefer instructions?</label><select id="prefStyle"><option value="short">Short and simple</option><option value="detailed">Detailed, one step at a time</option><option value="encouraging">Encouraging with gentle reminders</option></select>
+ <label for="prefPace">What pace feels best?</label><select id="prefPace"><option value="tiny">Tiny steps (1–2 minutes)</option><option value="small">Small steps (about 5 minutes)</option><option value="steady">A little more detail (about 10 minutes)</option></select>
+ <label for="prefTone">What tone helps?</label><select id="prefTone"><option value="gentle">Gentle and reassuring</option><option value="direct">Clear and direct</option><option value="playful">Light and playful</option></select>
+ <div class="row" style="margin-top:12px"><button class="btn" id="savePrefs">Save my settings</button></div><div id="prefResult" class="result" hidden></div>
+</section>
+<div class="sectionhead"><h2>Your saved space</h2><span>Stored only on this device</span></div>
+<div class="row"><button class="btn secondary" id="exportData">Export my saved data</button><button class="btn secondary" id="clearData">Clear all saved data</button></div>
+<p class="mini" style="margin-top:10px">Tip: Export a backup before clearing browser data or moving to another device. This tool does not sync between devices.</p>
+<footer>THE MENTAL RESET SYSTEM · A Brains &amp; Business-inspired digital tool<br>Made for real life, not perfect days.</footer>
+</div>
+<script>
+(() => {
+"use strict";
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => [...document.querySelectorAll(s)];
+const KEY = "mentalResetSystem_v1";
+let data = {dump:"", sorted:[], reset:null, prefs:{style:"short",pace:"small",tone:"gentle"}, rescue:null};
+try { const saved = JSON.parse(localStorage.getItem(KEY) || "null"); if(saved && typeof saved==="object") data={...data,...saved}; } catch(e) {}
+function persist(){ try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){alert("Your browser could not save this data. Try exporting a backup.");} }
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function openPanel(id){$$(".panel").forEach(p=>p.classList.toggle("active",p.id===id));const el=$("#"+id);if(el){el.scrollIntoView({behavior:"smooth",block:"start"});}}
+$$("[data-open]").forEach(b=>b.addEventListener("click",()=>openPanel(b.dataset.open)));
+$$("[data-close]").forEach(b=>b.addEventListener("click",()=>b.closest(".panel").classList.remove("active")));
+$("#dumpText").value=data.dump||"";
+if(data.dump){$("#dumpSaved").hidden=false;$("#dumpSaved").innerHTML="<strong>Saved locally.</strong><br>"+esc(data.dump).replace(/\r?\n/g,"<br>");}
+$("#saveDump").addEventListener("click",()=>{data.dump=$("#dumpText").value.trim();persist();$("#dumpSaved").hidden=!data.dump;$("#dumpSaved").innerHTML=data.dump?"<strong>Saved locally.</strong><br>"+esc(data.dump).replace(/\r?\n/g,"<br>"):"";});
+$("#clearDump").addEventListener("click",()=>{$("#dumpText").value="";data.dump="";persist();$("#dumpSaved").hidden=true;});
+function renderSorted(){const box=$("#sortList");$("#sortCount").textContent=data.sorted.length+" saved";if(!data.sorted.length){box.innerHTML='<div class="empty">Nothing here yet. Add one thought above.</div>';return;}box.innerHTML=data.sorted.map((x,i)=>`<div class="item"><div class="txt">${esc(x.text)}<small>${esc(x.category)}</small></div><button class="close" data-remove="${i}" aria-label="Remove item">×</button></div>`).join("");box.querySelectorAll("[data-remove]").forEach(b=>b.addEventListener("click",()=>{data.sorted.splice(Number(b.dataset.remove),1);persist();renderSorted();}));}
+renderSorted();
+function suggestCategory(text){
+ const t=text.toLowerCase();
+ const rules=[
+  {cat:"Schedule for later",words:["appointment","meeting","calendar","tomorrow","next week","schedule","book","remind"]},
+  {cat:"Waiting on someone",words:["waiting","they need to","someone needs to","reply from","follow up","follow-up","approval"]},
+  {cat:"Idea to keep",words:["idea","maybe","someday","could","what if","want to try","research"]},
+  {cat:"Can wait / not mine to solve",words:["not urgent","not mine","eventually","when i can","later"]},
+  {cat:"Do next",words:["call","email","send","pay","finish","submit","buy","pick up","today","due","urgent","clean","make","start"]}
+ ];
+ for(const rule of rules){if(rule.words.some(w=>t.includes(w)))return rule.cat;}
+ return "Do next";
+}
+$("#addSort").addEventListener("click",()=>{const t=$("#sortThought").value.trim();if(!t){$("#sortThought").focus();return;}const chosen=$("#sortCategory").value;const guessed=suggestCategory(t);const category=chosen==="Do next" && guessed!=="Do next"?guessed:chosen;data.sorted.unshift({text:t,category,auto:category===guessed});persist();$("#sortThought").value="";renderSorted();});
+function levelScore(v){return ({Low:1,Medium:2,High:3,Small:1,Large:3})[v]||2;}
+$("#decode").addEventListener("click",()=>{
+ const q=$("#decisionQ").value.trim(),a=$("#optionA").value.trim(),b=$("#optionB").value.trim(),need=$("#decisionNeed").value;
+ if(!q||!a||!b){$("#decisionResult").hidden=false;$("#decisionResult").textContent="Add the decision and both options first. Rough wording is completely fine.";return;}
+ const ea=$("#effortA").value,eb=$("#effortB").value,ia=$("#impactA").value,ib=$("#impactB").value;
+ const scoreA=levelScore(ia)-levelScore(ea),scoreB=levelScore(ib)-levelScore(eb);
+ const tilt=scoreA===scoreB?"Your effort-and-impact estimates look similar.":scoreA>scoreB?"Based only on the effort and impact you entered, Option A may be the easier place to start.":"Based only on the effort and impact you entered, Option B may be the easier place to start.";
+ const risk=$("#decisionRisk").value==="yes";
+ $("#decisionResult").hidden=false;
+ $("#decisionResult").innerHTML=`<strong>Decision:</strong> ${esc(q)}<div class="subhead">Side-by-side snapshot</div><div class="list"><div class="item"><div class="txt"><strong>Option A:</strong> ${esc(a)}<small>Effort: ${esc(ea)} · Impact: ${esc(ia)}</small></div></div><div class="item"><div class="txt"><strong>Option B:</strong> ${esc(b)}<small>Effort: ${esc(eb)} · Impact: ${esc(ib)}</small></div></div></div><div class="subhead">What your estimates suggest</div>${esc(tilt)}<p class="soft">Your priority is: ${esc(need)}. Which option best supports that priority in real life?</p><div class="subhead">Try a low-pressure next step</div>Can you test a small, reversible part of one option before committing? What information would make the choice clearer?${risk?'<p class="soft"><strong>Extra pause:</strong> You marked this as hard to undo or high-stakes. Take time to verify details and consider getting advice from someone qualified or you trust before deciding.</p>':''}<p class="soft">This is a reflection aid, not a recommendation or a score that can decide for you. Your estimates may change as you learn more.</p>`;
+});
+const suggestions={
+"home":{tiny:["Put one item where it belongs.","Clear just one small surface.","Put a dish in the sink."],some:["Set a 5-minute tidy timer for one area.","Start one load of laundry or gather it in one place.","Take out one small bag of rubbish."],more:["Tidy one room for 10 minutes.","Prepare one simple meal component.","Put away a small batch of clean laundry."]},
+"life":{tiny:["Open the message or letter. You don't have to reply yet.","Write down the one call you need to make.","Put the important item by the door."],some:["Reply to one easy message.","Find the phone number or website you need.","Gather the documents for one task."],more:["Make one appointment or send one request.","Handle one short admin task.","Set up what you need for tomorrow."]},
+"work":{tiny:["Open the document or work area.","Write a rough first sentence.","List the next two actions."],some:["Work on one small section for five minutes.","Send one short update.","Gather the materials for the next task."],more:["Complete one focused 10-minute work block.","Draft the first version without editing.","Finish one small, clearly defined task."]},
+"me":{tiny:["Drink a little water.","Sit somewhere comfortable for two minutes.","Step away from the screen and rest your eyes."],some:["Stretch gently for a minute.","Get a snack or drink.","Step outside or look out a window."],more:["Take a short walk if that feels good.","Prepare something nourishing.","Make space for a 10-minute activity you enjoy."]}
+};
+$("#energyIdeas").addEventListener("click",()=>{const level=$("#energyLevel").value,area=$("#energyArea").value,arr=suggestions[area][level];$("#energyResult").hidden=false;$("#energyResult").innerHTML="<strong>Pick just one:</strong><div class='list'>"+arr.map(x=>`<div class="item"><div class="txt">${esc(x)}</div></div>`).join("")+"</div><p class='mini'>You can choose none of these, too. Rest is a valid option.</p>";});
+$("#makeSteps").addEventListener("click",()=>{const task=$("#bigTask").value.trim(),mins=Number($("#startSize").value);if(!task){$("#bigTask").focus();return;}const steps=mins===2?["Move to where the task happens.","Get out the one thing you need.","Do the smallest visible first action."]:mins===5?["Set up: open, find, or gather what you need.","Do one tiny part—not the whole task.","Pause and decide whether to continue or stop."]:["Spend two minutes getting set up.","Work on one small piece for five minutes.","Use the last few minutes to finish that piece or choose the next step."];$("#startResult").hidden=false;$("#startResult").innerHTML=`<div class="result"><strong>Your tiny-start plan for:</strong> ${esc(task)}<div class="steps">${steps.map(s=>`<div class="step">${esc(s)}</div>`).join("")}</div><div class="row" style="margin-top:13px"><button class="btn yellow" id="startTimer">Start ${mins}-minute timer</button></div><div id="timerArea"></div></div>`;$("#startTimer").addEventListener("click",()=>runTimer(mins));});
+let timerId=null;
+function runTimer(minutes){if(timerId)clearInterval(timerId);let left=minutes*60;const area=$("#timerArea");area.innerHTML=`<div class="timer" id="clock">${minutes}:00</div><div class="timerbar"><div id="bar"></div></div><div class="row" style="justify-content:center"><button class="btn secondary" id="pauseTimer">Pause</button><button class="btn secondary" id="stopTimer">Stop</button></div>`;let paused=false;function tick(){const c=$("#clock"),bar=$("#bar");if(!c)return;c.textContent=Math.floor(left/60)+":"+String(left%60).padStart(2,"0");bar.style.width=(100*(minutes*60-left)/(minutes*60))+"%";if(left<=0){clearInterval(timerId);timerId=null;c.textContent="You showed up. That's enough.";return;}if(!paused)left--;}tick();timerId=setInterval(tick,1000);$("#pauseTimer").addEventListener("click",e=>{paused=!paused;e.target.textContent=paused?"Resume":"Pause";});$("#stopTimer").addEventListener("click",()=>{clearInterval(timerId);timerId=null;area.innerHTML='<p class="mini">Timer stopped. You can return whenever you like.</p>';});}
+
+const rescuePlans={
+ "too-many":{clarity:"Write every competing thought in a quick list. Circle only the one with a real deadline or consequence. Let the rest wait for now.",relief:"Move one non-urgent item to a later list. Close or put away one thing that is pulling at your attention.",progress:"Choose one task that can visibly move forward in the time you selected. Define the first physical action, not the whole project.",support:"Send one simple message: “I have a lot competing for my attention. Could you help me choose what needs attention first?”"},
+ "unclear":{clarity:"Choose one item. Ask: what would ‘finished enough’ look like? Write that in one sentence.",relief:"Give yourself permission to leave the whole task unsolved for a moment. Get the materials or information together only.",progress:"Make the first action so small it is obvious: open the file, find the number, put the item on the table, or write the first line.",support:"Ask someone to sit with you while you identify the first step. You do not have to ask them to do the task for you."},
+ "urgent":{clarity:"Separate what has a real deadline from what only feels loud. Check the actual due time or consequence.",relief:"Pause non-urgent notifications or distractions briefly. Focus on the next safe, necessary action.",progress:"Write the immediate next action and do only that. If it depends on someone else, send the one message that unblocks it.",support:"Contact the person involved and clarify the deadline, expectation, or help available."},
+ "low":{clarity:"Pick one thing that would make the next hour slightly easier. Ignore the rest for now.",relief:"Choose rest, food, water, or a comfortable pause if relevant. You are allowed to reduce the plan.",progress:"Choose a two-minute version of a task. Stop after two minutes if that is what you need.",support:"Tell someone plainly: “My energy is low. Could you take one thing off my plate or help me decide what can wait?”"},
+ "emotional":{clarity:"Name the feeling without needing to fix it. Then identify whether the next need is safety, comfort, space, or support.",relief:"Step away from the pressure if possible. Try grounding by noticing your feet and three things around you.",progress:"Progress may mean sending one message asking for time or support. You do not need to solve everything while overwhelmed.",support:"Reach out to a trusted person. If you feel unsafe or in crisis, contact local emergency or crisis support rather than relying on this tool."}
+};
+$("#buildRescue").addEventListener("click",()=>{
+ const feeling=$("#rescueFeeling").value,time=$("#rescueTime").value,need=$("#rescueNeed").value;
+ const plan=rescuePlans[feeling][need];
+ const timing=time==="later"?"For now, take the pause. You do not need to turn this into a task.":`For the next ${time} minute${time==="2"?"s":""}, focus only on this:`;
+ data.rescue={feeling,time,need,plan,date:new Date().toISOString()};persist();
+ $("#rescueResult").hidden=false;
+ $("#rescueResult").innerHTML=`<strong>Your next-step plan</strong><p>${esc(timing)}</p><div class="result">${esc(plan)}</div><p class="soft">When the time is up, check in: continue, change direction, ask for help, or stop. Any of those is allowed.</p>`;
+});
+function instructionSteps(task,place,block){
+ const t=task.toLowerCase();let steps=[];
+ if(/email|message|text|reply/.test(t)) steps=["Open the message app or email.","Find the person or conversation.","Write a rough subject or first sentence.","Add the one key point you need to communicate.","Read once, then send or save as a draft."];
+ else if(/clean|tidy|organize|laundry|dishes/.test(t)) steps=["Choose one small area—not the whole room.","Gather only the supplies you need.","Set aside obvious rubbish or items that belong elsewhere.","Work on that one area for a few minutes.","Stop, or choose one more tiny area if you have capacity."];
+ else if(/call|phone|appointment|book/.test(t)) steps=["Find the phone number or booking page.","Write down the one thing you need to ask for.","Keep your calendar or relevant details nearby.","Make the call or open the booking form.","Write down the outcome and any next date."];
+ else if(/paper|form|document|bill|admin|tax/.test(t)) steps=["Gather the paper, email, or account details.","Find the deadline or the exact request.","Complete only the first required field or action.","Check what information is still missing.","Submit it, save it, or note who you need to contact."];
+ else steps=["Define what “done enough” looks like in one sentence.","Move to the place or app where this task happens.","Gather the one tool, item, or piece of information you need.","Do the smallest visible part of the task.","Pause and choose: continue, ask for help, or schedule the next step."];
+ if(block==="unclear") steps.unshift("First, write down what you are unsure about. Look up or ask about just that part.");
+ if(block==="big") steps=["Shrink the goal: choose a 5-minute version of this task.","Prepare only what you need for that tiny version.",...steps.slice(1,4)];
+ if(block==="missing") steps.unshift("Check what information, supplies, or access you need before starting.");
+ if(block==="boring") steps.push("Add a little support: music, a body double, or a short timer if helpful.");
+ if(block==="fear") steps.unshift("Make a rough draft or practice version. It does not need to be perfect yet.");
+ if(place==="people") steps.push("If another person is involved, confirm who is doing what and by when.");
+ return steps.slice(0,7);
+}
+$("#translate").addEventListener("click",()=>{
+ const task=$("#translateTask").value.trim();if(!task){$("#translateTask").focus();return;}
+ let steps=instructionSteps(task,$("#translatePlace").value,$("#translateBlock").value);
+ const prefsNow=data.prefs||{style:"short",pace:"small",tone:"gentle"};
+ const maxSteps=prefsNow.pace==="tiny"?3:(prefsNow.pace==="steady"?7:5);
+ if(prefsNow.style==="short") steps=steps.slice(0,Math.min(3,maxSteps)); else steps=steps.slice(0,maxSteps);
+ const opening=prefsNow.tone==="playful"?"Tiny-step magic: let's make this feel less huge.":(prefsNow.tone==="direct"?"Here is a clear starting sequence.":"No pressure to finish it all. One step at a time is enough.");
+ const detail=prefsNow.style==="detailed"?" Take each step separately; pause between steps if you need to.":" You can stop after the first step.";
+ $("#translateResult").hidden=false;
+ $("#translateResult").innerHTML=`<div class="result"><strong>Let's make “${esc(task)}” clearer.</strong><p class="soft">${esc(opening+detail)}</p><div class="steps">${steps.map(s=>`<div class="step">${esc(s)}</div>`).join("")}</div><div class="row" style="margin-top:12px"><button class="btn yellow" id="copySteps">Copy my steps</button></div></div>`;
+ $("#copySteps").addEventListener("click",()=>{const text=task+"\n"+steps.map((s,i)=>(i+1)+". "+s).join("\n");if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>alert("Steps copied."),()=>alert("Copy is not available in this browser. You can select the steps and copy them."));}else{alert("Copy is not available in this browser. You can select the steps and copy them.");}});
+});
+const prefs=data.prefs||{style:"short",pace:"small",tone:"gentle"};
+$("#prefStyle").value=prefs.style||"short";$("#prefPace").value=prefs.pace||"small";$("#prefTone").value=prefs.tone||"gentle";
+$("#savePrefs").addEventListener("click",()=>{data.prefs={style:$("#prefStyle").value,pace:$("#prefPace").value,tone:$("#prefTone").value};persist();$("#prefResult").hidden=false;$("#prefResult").innerHTML="<strong>Your preferences are saved on this device.</strong><br>These preferences are stored for this browser. Some guided flows use them as defaults; they do not change every screen yet.";});
+
+$("#saveReset").addEventListener("click",()=>{data.reset={need:$("#resetNeed").value,note:$("#resetNote").value.trim(),date:new Date().toISOString()};persist();$("#resetResult").hidden=false;$("#resetResult").innerHTML="<strong>Saved your next step.</strong><br>"+esc(data.reset.need)+(data.reset.note?"<br>"+esc(data.reset.note):"");});
+$("#exportData").addEventListener("click",()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="mental-reset-backup.json";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);});
+$("#clearData").addEventListener("click",()=>{if(!confirm("Clear all saved Mental Reset System data from this browser? Export a backup first if you want to keep it."))return;data={dump:"",sorted:[],reset:null};persist();$("#dumpText").value="";$("#dumpSaved").hidden=true;renderSorted();$("#resetResult").hidden=true;alert("Saved data cleared from this browser.");});
+})();
+</script>
+</body>
+</html>
